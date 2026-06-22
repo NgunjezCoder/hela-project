@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hela — Prototype Overview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #080E14;
+    --bg-card: #0F1923;
+    --bg-raised: #162030;
+    --border: #1E2D3D;
+    --green: #00D26A;
+    --green-dim: #00D26A22;
+    --green-mid: #00D26A55;
+    --red: #FF4D6A;
+    --red-dim: #FF4D6A18;
+    --amber: #FFB547;
+    --blue: #4A9EFF;
+    --text-1: #F0F4F8;
+    --text-2: #8A9BAE;
+    --text-3: #4A5E72;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 40px 20px 80px;
+  }
+
+  /* HEADER */
+  .page-header {
+    max-width: 900px;
+    margin: 0 auto 60px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--green);
+  }
+  .logo span { color: var(--text-2); font-weight: 400; }
+  .doc-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 900px;
+    margin: 0 auto 64px;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-1);
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--text-2);
+    margin-bottom: 32px;
+    max-width: 560px;
+  }
+
+  /* DESIGN TOKENS */
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .token-swatch {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .swatch-color {
+    width: 100%;
+    height: 40px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .swatch-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-1);
+    font-weight: 700;
+  }
+  .swatch-hex {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+  }
+
+  /* TYPE SCALE */
+  .type-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .type-sample { color: var(--text-1); }
+  .type-spec {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    text-align: right;
+    flex-shrink: 0;
+    margin-left: 24px;
+  }
+
+  /* SCREEN GRID */
+  .screen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  /* PHONE MOCKUP */
+  .phone {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+  }
+  .phone-notch {
+    background: #060C12;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .notch-pill {
+    width: 60px;
+    height: 10px;
+    background: #0F1923;
+    border-radius: 10px;
+  }
+  .phone-screen {
+    padding: 16px;
+    min-height: 460px;
+  }
+  .phone-label {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+  .phone-desc {
+    font-size: 12px;
+    color: var(--text-2);
+    text-align: center;
+    margin-top: 4px;
+    padding: 0 8px;
+    line-height: 1.5;
+  }
+
+  /* UI ATOMS */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-3);
+    margin-bottom: 16px;
+  }
+  .screen-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-1);
+    margin-bottom: 4px;
+  }
+  .screen-sub {
+    font-size: 11px;
+    color: var(--text-2);
+    margin-bottom: 16px;
+  }
+
+  /* BALANCE CARD */
+  .balance-card {
+    background: linear-gradient(135deg, #0D2918 0%, #091E10 100%);
+    border: 1px solid var(--green-mid);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .balance-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .balance-amount {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-1);
+    letter-spacing: -1px;
+  }
+  .balance-amount span {
+    font-size: 14px;
+    color: var(--text-2);
+    font-weight: 400;
+  }
+  .balance-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .balance-stat {
+    flex: 1;
+  }
+  .bstat-label {
+    font-size: 9px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .bstat-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bstat-val.in { color: var(--green); }
+  .bstat-val.out { color: var(--red); }
+
+  /* MINI CHART */
+  .mini-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 36px;
+    margin-top: 10px;
+  }
+  .bar {
+    flex: 1;
+    background: var(--green-dim);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--green);
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+
+  /* CATEGORY PILLS */
+  .cat-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .cat-pill {
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: default;
+  }
+  .cat-pill.active {
+    background: var(--green);
+    color: #000;
+  }
+  .cat-pill.inactive {
+    background: var(--bg-raised);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+  }
+
+  /* TRANSACTION ITEM */
+  .txn-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .txn-item:last-child { border-bottom: none; }
+  .txn-left { display: flex; align-items: center; gap: 10px; }
+  .txn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .txn-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+  .txn-cat {
+    font-size: 10px;
+    color: var(--text-3);
+  }
+  .txn-amount {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+  }
+  .txn-time {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-3);
+    text-align: right;
+  }
+
+  /* BUDGET BAR */
+  .budget-item {
+    background: var(--bg-raised);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .budget-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .budget-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+  .budget-vals {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-2);
+  }
+  .budget-track {
+    height: 5px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .budget-fill {
+    height: 100%;
+    border-radius: 10px;
+  }
+
+  /* SAVINGS CARD */
+  .savings-card {
+    background: var(--bg-raised);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+  }
+  .savings-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .savings-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+  .savings-pct {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .savings-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .savings-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 10px;
+  }
+  .savings-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+  }
+
+  /* ONBOARDING */
+  .ob-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--green-dim);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .ob-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-1);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .ob-body {
+    font-size: 12px;
+    color: var(--text-2);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .ob-btn {
+    background: var(--green);
+    color: #000;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    width: 100%;
+    cursor: pointer;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .ob-btn.ghost {
+    background: transparent;
+    color: var(--text-2);
+    border: 1px solid var(--border);
+  }
+  .phone-input-row {
+    display: flex;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    align-items: center;
+    gap: 10px;
+  }
+  .phone-flag { font-size: 16px; }
+  .phone-prefix {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .phone-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-1);
+    flex: 1;
+  }
+  .otp-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .otp-box {
+    flex: 1;
+    background: var(--bg-raised);
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-1);
+  }
+  .otp-box.empty {
+    border-color: var(--border);
+    color: var(--text-3);
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 4px;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .nav-icon { font-size: 16px; }
+  .nav-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .nav-label {
+    font-size: 9px;
+    color: var(--text-3);
+  }
+  .nav-label.active { color: var(--green); }
+
+  /* PIE CHART (CSS) */
+  .donut-wrap {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .donut {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #00D26A 0% 38%,
+      #4A9EFF 38% 60%,
+      #FFB547 60% 74%,
+      #FF4D6A 74% 85%,
+      #9B59B6 85% 100%
+    );
+    flex-shrink: 0;
+    position: relative;
+  }
+  .donut::after {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    background: var(--bg-card);
+    border-radius: 50%;
+  }
+  .legend { flex: 1; }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .legend-name {
+    font-size: 10px;
+    color: var(--text-2);
+    flex: 1;
+  }
+  .legend-pct {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-1);
+    font-weight: 700;
+  }
+
+  /* PREMIUM SCREEN */
+  .premium-badge {
+    background: linear-gradient(135deg, #B8860B, #FFD700, #B8860B);
+    color: #000;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: var(--mono);
+    padding: 3px 8px;
+    border-radius: 20px;
+    display: inline-block;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .premium-price {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-1);
+    margin-bottom: 4px;
+  }
+  .premium-price span {
+    font-size: 13px;
+    color: var(--text-2);
+    font-weight: 400;
+  }
+  .feature-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-row:last-of-type { border-bottom: none; }
+  .feature-check {
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .feature-text {
+    font-size: 11px;
+    color: var(--text-2);
+  }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .flow-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .flow-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 32px;
+  }
+  .flow-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--green-dim);
+    border: 1px solid var(--green-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .flow-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    min-height: 28px;
+  }
+  .flow-content {
+    padding-bottom: 28px;
+    flex: 1;
+  }
+  .flow-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-1);
+    margin-bottom: 4px;
+    padding-top: 5px;
+  }
+  .flow-desc {
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  /* SCREEN LABEL TAG */
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .tag-free { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-mid); }
+  .tag-premium { background: #2D2200; color: var(--amber); border: 1px solid #5A4400; }
+
+  /* REPORT SCREEN */
+  .report-month {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .report-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .report-stat {
+    background: var(--bg-raised);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .rstat-label {
+    font-size: 10px;
+    color: var(--text-3);
+    margin-bottom: 4px;
+  }
+  .rstat-val {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .insight-card {
+    background: #0D1F30;
+    border: 1px solid #1A3550;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+  }
+  .insight-text {
+    font-size: 11px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .insight-text strong { color: var(--amber); }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="logo">Hela<span>.app</span></div>
+  <div class="doc-label">Prototype Overview — v1</div>
+</div>
+
+<!-- DESIGN TOKENS -->
+<div class="section">
+  <div class="section-label">Design System</div>
+  <div class="section-title">Tokens & Typography</div>
+  <div class="section-sub">Dark-first. Monospace for all financial figures — distinguishes data from UI copy. One green does all the work.</div>
+
+  <div class="token-grid" style="margin-bottom:24px">
+    <div class="token-swatch">
+      <div class="swatch-color" style="background:#080E14"></div>
+      <div class="swatch-name">Background</div>
+      <div class="swatch-hex">#080E14</div>
+    </div>
+    <div class="token-swatch">
+      <div class="swatch-color" style="background:#0F1923"></div>
+      <div class="swatch-name">Card</div>
+      <div class="swatch-hex">#0F1923</div>
+    </div>
+    <div class="token-swatch">
+      <div class="swatch-color" style="background:#162030"></div>
+      <div class="swatch-name">Raised</div>
+      <div class="swatch-hex">#162030</div>
+    </div>
+    <div class="token-swatch">
+      <div class="swatch-color" style="background:#00D26A; border:none"></div>
+      <div class="swatch-name">Hela Green</div>
+      <div class="swatch-hex">#00D26A</div>
+    </div>
+    <div class="token-swatch">
+      <div class="swatch-color" style="background:#FF4D6A; border:none"></div>
+      <div class="swatch-name">Spend Red</div>
+      <div class="swatch-hex">#FF4D6A</div>
+    </div>
+    <div class="token-swatch">
+      <div class="swatch-color" style="background:#FFB547; border:none"></div>
+      <div class="swatch-name">Alert Amber</div>
+      <div class="swatch-hex">#FFB547</div>
+    </div>
+  </div>
+
+  <div class="type-row">
+    <div class="type-sample" style="font-family:'Space Grotesk';font-size:26px;font-weight:700;letter-spacing:-1px">Dashboard</div>
+    <div class="type-spec">Space Grotesk 700<br>26px / −1px tracking<br>Screen titles</div>
+  </div>
+  <div class="type-row">
+    <div class="type-sample" style="font-family:'Space Mono';font-size:22px;font-weight:700;color:#00D26A;letter-spacing:-1px">KES 12,450</div>
+    <div class="type-spec">Space Mono 700<br>22px / −1px tracking<br>All monetary values</div>
+  </div>
+  <div class="type-row">
+    <div class="type-sample" style="font-family:'Space Grotesk';font-size:14px;font-weight:400;color:#8A9BAE">Your spending across 7 categories this month</div>
+    <div class="type-spec">Space Grotesk 400<br>14px / normal<br>Body / descriptions</div>
+  </div>
+  <div class="type-row">
+    <div class="type-sample" style="font-family:'Space Mono';font-size:10px;text-transform:uppercase;letter-spacing:3px;color:#00D26A">TRANSPORT</div>
+    <div class="type-spec">Space Mono 400<br>10px / 3px tracking<br>Labels & eyebrows</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- USER FLOW -->
+<div class="section">
+  <div class="section-label">User Flow</div>
+  <div class="section-title">First-run to Dashboard</div>
+  <div class="section-sub">Six steps from install to first insights. SMS permission is the critical moment — copy addresses it directly.</div>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">1</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <div class="flow-title">Welcome Screen</div>
+        <div class="flow-desc">Single value prop — "See where every shilling goes." Two CTAs: Sign up / Already have an account.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">2</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <div class="flow-title">Phone Number Entry</div>
+        <div class="flow-desc">+254 prefix locked. 9-digit input. Firebase OTP sent immediately on submit.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">3</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <div class="flow-title">OTP Verify</div>
+        <div class="flow-desc">6-digit split input. Auto-advances on fill. Resend timer counts down 60s.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">4</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <div class="flow-title">SMS Permission</div>
+        <div class="flow-desc">Honest copy: "Hela reads your M-Pesa SMS messages to categorize spending. Nothing leaves your phone without your consent." Allow / Upload statement instead.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num">5</div><div class="flow-line"></div></div>
+      <div class="flow-content">
+        <div class="flow-title">Syncing Animation</div>
+        <div class="flow-desc">Progress bar: "Reading transactions… Categorizing… Done." Shows count of transactions found.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left"><div class="flow-num" style="border-color:var(--green);background:var(--green);color:#000">✓</div><div class="flow-line" style="background:transparent"></div></div>
+      <div class="flow-content">
+        <div class="flow-title">Dashboard — First View</div>
+        <div class="flow-desc">Lands on Home tab. Balance card shows last 30 days. Category breakdown visible immediately.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SCREENS -->
+<div class="section">
+  <div class="section-label">Screens</div>
+  <div class="section-title">All Views</div>
+  <div class="section-sub">8 primary screens across onboarding and main app flows.</div>
+
+  <div class="screen-grid">
+
+    <!-- SCREEN 1: WELCOME -->
+    <div>
+      <div class="phone">
+        <div class="phone-notch"><div class="notch-pill"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="height:40px"></div>
+          <div style="font-family:'Space Mono';font-size:36px;font-weight:700;color:#00D26A;letter-spacing:-2px;margin-bottom:8px">Hela</div>
+          <div style="font-size:16px;font-weight:700;color:#F0F4F8;margin-bottom:10px;line-height:1.3">See where every shilling goes.</div>
+          <div style="font-size:12px;color:#8A9BAE;margin-bottom:32px;line-height:1.6">Hela reads your M-Pesa history and turns it into a clear picture of your spending — automatically.</div>
+          <div class="ob-btn">Create account</div>
+          <div class="ob-btn ghost">Sign in</div>
+          <div style="margin-top:16px;font-size:10px;color:#4A5E72;text-align:center">Your data stays on your phone.</div>
+        </div>
+      </div>
+      <div class="phone-label">01 — Welcome</div>
+    </div>
+
+    <!-- SCREEN 2: PHONE LOGIN -->
+    <div>
+      <div class="phone">
+        <div class="phone-notch"><div class="notch-pill"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="font-size:10px;font-family:'Space Mono';color:#00D26A;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px">← Back</div>
+          <div class="ob-title">What's your number?</div>
+          <div class="ob-body">We'll send a one-time code to verify it's you.</div>
+          <div class="phone-input-row">
+            <span class="phone-flag">🇰🇪</span>
+            <span class="phone-prefix">+254</span>
+            <span class="phone-num">712 345 678</span>
+          </div>
+          <div class="ob-btn" style="margin-top:8px">Send code</div>
+          <div style="margin-top:20px;font-size:10px;color:#4A5E72;line-height:1.6;text-align:center">Standard SMS rates apply. We don't share your number.</div>
+        </div>
+      </div>
+      <div class="phone-label">02 — Phone Login</div>
+    </div>
+
+    <!-- SCREEN 3: OTP -->
+    <div>
+      <div class="phone">
+        <div class="phone-notch"><div class="notch-pill"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="font-size:10px;font-family:'Space Mono';color:#00D26A;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px">← Back</div>
+          <div class="ob-title">Enter the code</div>
+          <div class="ob-body">Sent to +254 712 345 678</div>
+          <div class="otp-row">
+            <div class="otp-box">4</div>
+            <div class="otp-box">7</div>
+            <div class="otp-box">2</div>
+            <div class="otp-box empty">_</div>
+            <div class="otp-box empty">_</div>
+            <div class="otp-box empty">_</div>
+          </div>
+          <div class="ob-btn">Verify</div>
+          <div style="margin-top:12px;font-size:11px;color:#4A5E72;text-align:center">Resend in 0:42</div>
+        </div>
+      </div>
+      <div class="phone-label">03 — OTP Verify</div>
+    </div>
+
+    <!-- SCREEN 4: DASHBOARD -->
+    <div>
+      <div class="phone">
+        <div class="phone-notch"><div class="notch-pill"></div></div>
+        <div class="phone-screen" style="padding-bottom:0">
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div>
+              <div style="font-size:11px;color:#8A9BAE">Good morning,</div>
+              <div style="font-size:16px;font-weight:700;color:#F0F4F8">Brian</div>
+            </div>
+            <div style="width:32px;height:32px;border-radius:50%;background:#162030;border:1px solid #1E2D3D;display:flex;align-items:center;justify-content:center;font-size:14px">🔔</div>
+          </div>
+          <div class="balance-card">
+            <div class="balance-label">M-Pesa Balance</div>
+            <div class="balance-amount"><span>KES </span>4,230<span>.00</span></div>
+            <div class="balance-row">
+              <div class="balance-stat">
+                <div class="bstat-label">In this month</div>
+                <div class="bstat-val in">+32,500</div>
+              </div>
+              <div class="balance-stat">
+                <div class="bstat-label">Out this month</div>
+                <div class="bstat-val out">−28,270</div>
+              </div>
+            </div>
+            <div class="mini-chart">
+              <div class="bar"><div class="bar-fill" style="height:40%"></div></div>
+              <div class="bar"><div class="bar-fill" style="height:60%"></div></div>
+              <div class="bar"><div class="bar-fill" style="height:45%"></div></div>
+              <div class="bar"><div class="bar-fill" style="height:80%"></div></div>
+              <div class="bar"><div class="bar-fill" style="height:55%"></div></div>
+              <div class="bar"><div class="bar-fill" style="height:70%"></div></div>
+              <div class="bar"><div class="bar-fill" style="height:90%"></div></div>
+            </div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:#F0F4F8;margin-bottom:10px">Top categories</div>
+          <div class="donut-wrap">
+            <div class="donut"></div>
+            <div class="legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#00D26A"></div><div class="legend-name">Food</div><div class="legend-pct">38%</div></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#4A9EFF"></div><div class="legend-name">Transport</div><div class="legend-pct">22%</div></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#FFB547"></div><div class="legend-name">Utilities</div><div class="legend-pct">14%</div></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#FF4D6A"></div><div class="legend-name">Shopping</div><div class="legend-pct">11%</div></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#9B59B6"></div><div class="legend-name">Other</div><div class="legend-pct">15%</div></div>
+            </div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><div class="nav-icon">⬡</div><div class="nav-dot"></div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">↕</div><div style="height:4px"></div><div class="nav-label">Txns</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">◎</div><div style="height:4px"></div><div class="nav-label">Budgets</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">◈</div><div style="height:4px"></div><div class="nav-label">Savings</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">⊙</div><div style="height:4px"></div><div class="nav-label">Profile</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">04 — Dashboard</div>
+      <div class="phone-desc">Balance card, spend/receive totals, weekly bar chart, category donut.</div>
+    </div>
+
+    <!-- SCREEN 5: TRANSACTIONS -->
+    <div>
+      <div class="phone">
+        <div class="phone-notch"><div class="notch-pill"></div></div>
+        <div class="phone-screen" style="padding-bottom:0">
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-title">Transactions</div>
+          <div class="screen-sub">June 2025 · 47 total</div>
+          <div class="cat-row">
+            <div class="cat-pill active">All</div>
+            <div class="cat-pill inactive">Food</div>
+            <div class="cat-pill inactive">Transport</div>
+            <div class="cat-pill inactive">Bills</div>
+          </div>
+          <div class="txn-item">
+            <div class="txn-left">
+              <div class="txn-icon" style="background:#00D26A18">🛒</div>
+              <div><div class="txn-name">Naivas Supermarket</div><div class="txn-cat">Food · Paybill</div></div>
+            </div>
+            <div><div class="txn-amount" style="color:#FF4D6A">−1,240</div><div class="txn-time">Today 14:32</div></div>
+          </div>
+          <div class="txn-item">
+            <div class="txn-left">
+              <div class="txn-icon" style="background:#4A9EFF18">🚗</div>
+              <div><div class="txn-name">Bolt</div><div class="txn-cat">Transport · Till</div></div>
+            </div>
+            <div><div class="txn-amount" style="color:#FF4D6A">−340</div><div class="txn-time">Today 11:15</div></div>
+          </div>
+          <div class="txn-item">
+            <div class="txn-left">
+              <div class="txn-icon" style="background:#00D26A18">💸</div>
+              <div><div class="txn-name">Salary</div><div class="txn-cat">Income · Received</div></div>
+            </div>
+            <div><div class="txn-amount" style="color:#00D26A">+32,500</div><div class="txn-time">Jun 1 08:00</div></div>
+          </div>
+          <div class="txn-item">
+            <div class="txn-left">
+              <div class="txn-icon" style="background:#FFB54718">💡</div>
+              <div><div class="txn-name">Kenya Power</div><div class="txn-cat">Utilities · Paybill</div></div>
+            </div>
+            <div><div class="txn-amount" style="color:#FF4D6A">−2,000</div><div class="txn-time">Jun 1 09:45</div></div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">⬡</div><div style="height:4px"></div><div class="nav-label">Home</div></div>
+            <div class="nav-item"><div class="nav-icon">↕</div><div class="nav-dot"></div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">◎</div><div style="height:4px"></div><div class="nav-label">Budgets</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">◈</div><div style="height:4px"></div><div class="nav-label">Savings</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">⊙</div><div style="height:4px"></div><div class="nav-label">Profile</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">05 — Transactions</div>
+      <div class="phone-desc">Filter by category, tap to recategorize, searchable list.</div>
+    </div>
+
+    <!-- SCREEN 6: BUDGETS -->
+    <div>
+      <div class="phone">
+        <div class="phone-notch"><div class="notch-pill"></div></div>
+        <div class="phone-screen" style="padding-bottom:0">
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-title">Budgets</div>
+          <div class="screen-sub">June · 4 of 5 on track</div>
+
+          <div class="budget-item">
+            <div class="budget-head">
+              <div class="budget-name">🛒 Food</div>
+              <div class="budget-vals">8,450 / 10,000</div>
+            </div>
+            <div class="budget-track"><div class="budget-fill" style="width:84%;background:#FFB547"></div></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-head">
+              <div class="budget-name">🚗 Transport</div>
+              <div class="budget-vals">3,200 / 6,000</div>
+            </div>
+            <div class="budget-track"><div class="budget-fill" style="width:53%;background:#00D26A"></div></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-head">
+              <div class="budget-name">💡 Utilities</div>
+              <div class="budget-vals">4,100 / 4,000</div>
+            </div>
+            <div class="budget-track"><div class="budget-fill" style="width:100%;background:#FF4D6A"></div></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-head">
+              <div class="budget-name">📱 Airtime</div>
+              <div class="budget-vals">650 / 1,500</div>
+            </div>
+            <div class="budget-track"><div class="budget-fill" style="width:43%;background:#00D26A"></div></div>
+          </div>
+
+          <div style="margin-top:12px;background:var(--green-dim);border:1px solid var(--green-mid);border-radius:10px;padding:10px 12px;font-size:11px;color:#00D26A">
+            + Set new budget
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">⬡</div><div style="height:4px"></div><div class="nav-label">Home</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">↕</div><div style="height:4px"></div><div class="nav-label">Txns</div></div>
+            <div class="nav-item"><div class="nav-icon">◎</div><div class="nav-dot"></div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">◈</div><div style="height:4px"></div><div class="nav-label">Savings</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">⊙</div><div style="height:4px"></div><div class="nav-label">Profile</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">06 — Budgets</div>
+      <div class="phone-desc">Per-category budget with color-coded progress. Red = over budget.</div>
+    </div>
+
+    <!-- SCREEN 7: SAVINGS -->
+    <div>
+      <div class="phone">
+        <div class="phone-notch"><div class="notch-pill"></div></div>
+        <div class="phone-screen" style="padding-bottom:0">
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="screen-title">Savings Goals</div>
+          <div class="screen-sub">2 active goals</div>
+
+          <div class="savings-card">
+            <div class="savings-head">
+              <div class="savings-title">📱 New Phone</div>
+              <div class="savings-pct">62%</div>
+            </div>
+            <div class="savings-track"><div class="savings-fill" style="width:62%"></div></div>
+            <div class="savings-foot">
+              <span>KES 31,000 saved</span>
+              <span>Goal: 50,000</span>
+            </div>
+          </div>
+
+          <div class="savings-card">
+            <div class="savings-head">
+              <div class="savings-title">✈️ December Trip</div>
+              <div class="savings-pct">28%</div>
+            </div>
+            <div class="savings-track"><div class="savings-fill" style="width:28%"></div></div>
+            <div class="savings-foot">
+              <span>KES 14,000 saved</span>
+              <span>Goal: 50,000 · Dec 1</span>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;background:var(--green-dim);border:1px solid var(--green-mid);border-radius:10px;padding:10px 12px;font-size:11px;color:#00D26A">
+            + New savings goal
+          </div>
+
+          <div class="bottom-nav">
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">⬡</div><div style="height:4px"></div><div class="nav-label">Home</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">↕</div><div style="height:4px"></div><div class="nav-label">Txns</div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">◎</div><div style="height:4px"></div><div class="nav-label">Budgets</div></div>
+            <div class="nav-item"><div class="nav-icon">◈</div><div class="nav-dot"></div></div>
+            <div class="nav-item"><div class="nav-icon" style="color:#4A5E72">⊙</div><div style="height:4px"></div><div class="nav-label">Profile</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">07 — Savings</div>
+      <div class="phone-desc">Goal-based savings tracker with progress bars and deadlines.</div>
+    </div>
+
+    <!-- SCREEN 8: REPORT (PREMIUM) -->
+    <div>
+      <div class="phone">
+        <div class="phone-notch"><div class="notch-pill"></div></div>
+        <div class="phone-screen" style="padding-bottom:0">
+          <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <div class="screen-title" style="margin-bottom:0">Monthly Report</div>
+            <div class="tag tag-premium">Premium</div>
+          </div>
+          <div class="report-month">June 2025</div>
+          <div class="report-stat-grid">
+            <div class="report-stat">
+              <div class="rstat-label">Total spent</div>
+              <div class="rstat-val" style="color:#FF4D6A">28,270</div>
+            </div>
+            <div class="report-stat">
+              <div class="rstat-label">Total received</div>
+              <div class="rstat-val" style="color:#00D26A">32,500</div>
+            </div>
+            <div class="report-stat">
+              <div class="rstat-label">Saved</div>
+              <div class="rstat-val" style="color:#4A9EFF">4,230</div>
+            </div>
+            <div class="report-stat">
+              <div class="rstat-label">Transactions</div>
+              <div class="rstat-val" style="color:#F0F4F8">47</div>
+            </div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:#F0F4F8;margin-bottom:8px">Insights</div>
+          <div class="insight-card">
+            <div class="insight-text">Food spend is <strong>+22% vs May</strong> — mostly Naivas on weekends.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-text">You have <strong>2 recurring charges</strong> you may have forgotten: Netflix KES 1,100, Showmax KES 300.</div>
+          </div>
+          <div style="margin-top:10px;background:var(--green-dim);border:1px dashed var(--green-mid);border-radius:10px;padding:10px 12px;font-size:11px;color:#00D26A;text-align:center">
+            Export as PDF
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">08 — Monthly Report</div>
+      <div class="phone-desc">Premium screen. MoM insights, recurring charge detection, PDF export.</div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PREMIUM SCREEN -->
+<div class="section">
+  <div class="section-label">Monetization</div>
+  <div class="section-title">Premium Upgrade Screen</div>
+  <div class="section-sub">Shown when user taps a locked feature. STK push billed via M-Pesa Daraja.</div>
+
+  <div style="max-width:300px">
+    <div class="phone">
+      <div class="phone-notch"><div class="notch-pill"></div></div>
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+        <div class="premium-badge">Hela Premium</div>
+        <div style="font-size:16px;font-weight:700;color:#F0F4F8;margin-bottom:6px">Unlock the full picture</div>
+        <div style="font-size:12px;color:#8A9BAE;margin-bottom:20px">Full history, all budgets, insights, reports.</div>
+        <div class="premium-price">KES 299<span>/month</span></div>
+        <div style="font-size:10px;color:#4A5E72;margin-bottom:20px">Billed via M-Pesa. Cancel anytime.</div>
+        <div class="feature-row"><div class="feature-check">✓</div><div class="feature-text">Full transaction history (all time)</div></div>
+        <div class="feature-row"><div class="feature-check">✓</div><div class="feature-text">Budgets for all categories</div></div>
+        <div class="feature-row"><div class="feature-check">✓</div><div class="feature-text">Unlimited savings goals</div></div>
+        <div class="feature-row"><div class="feature-check">✓</div><div class="feature-text">Monthly PDF report</div></div>
+        <div class="feature-row"><div class="feature-check">✓</div><div class="feature-text">Spending insights + MoM comparisons</div></div>
+        <div class="feature-row"><div class="feature-check">✓</div><div class="feature-text">Recurring charge detection</div></div>
+        <div style="margin-top:20px" class="ob-btn">Pay KES 299 via M-Pesa</div>
+        <div style="margin-top:8px;font-size:10px;color:#4A5E72;text-align:center">You'll get an STK push to confirm.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

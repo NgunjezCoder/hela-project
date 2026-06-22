@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hela_postgres
+    environment:
+      POSTGRES_DB: hela_db
+      POSTGRES_USER: hela_user
+      POSTGRES_PASSWORD: hela_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - hela_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hela_user -d hela_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  hela-backend:
+    build: .
+    container_name: hela_backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_USERNAME: hela_user
+      DB_PASSWORD: hela_pass
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/hela_db
+      FIREBASE_CREDENTIALS_PATH: /app/firebase-service-account.json
+      MPESA_CONSUMER_KEY: ${MPESA_CONSUMER_KEY}
+      MPESA_CONSUMER_SECRET: ${MPESA_CONSUMER_SECRET}
+      MPESA_PASSKEY: ${MPESA_PASSKEY}
+      MPESA_SHORTCODE: ${MPESA_SHORTCODE}
+      MPESA_CALLBACK_URL: ${MPESA_CALLBACK_URL}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./firebase-service-account.json:/app/firebase-service-account.json:ro
+
+volumes:
+  hela_postgres_data:
